@@ -1,0 +1,14 @@
+{
+  "name": "freeshow-academy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "express": "^4.21.0"
+  }
+}

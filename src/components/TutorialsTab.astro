@@ -1,0 +1,104 @@
+---
+---
+<!-- TAB 1: TUTORIAL HUB & MASTERCLASSES -->
+<section id="view-tutorials" class="space-y-8">
+  <div class="relative rounded-3xl bg-booth-slate border border-booth-elevated p-6 sm:p-10 overflow-hidden shadow-2xl">
+    <div class="absolute -right-20 -top-20 w-96 h-96 bg-booth-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute right-10 bottom-0 w-80 h-80 bg-booth-indigo/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 space-y-4">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-booth-elevated border border-booth-cyan/40 text-booth-cyan font-mono text-xs font-bold">
+          <span>SYSTEMS • TEMPLATES • TELEMETRY</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-booth-white leading-tight">
+          Live Production, AV Training &amp; <span class="bg-gradient-to-r from-booth-cyan to-booth-indigo bg-clip-text text-transparent">Observability Hub</span>
+        </h1>
+
+        <p class="text-booth-muted text-sm sm:text-base max-w-2xl leading-relaxed">
+          To empower global live event teams, churches, and broadcast operators using FreeShow.app with structured training, plug-and-play production assets, verified operator certifications, and enterprise-grade AV observability.
+        </p>
+
+        <div class="pt-3 space-y-3">
+          <div class="relative max-w-xl">
+            <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-booth-muted text-lg"></i>
+            <input type="text" id="tutorial-search" oninput="renderTutorials()" placeholder="Search NDI alpha routing, Companion macros, MCP AI server, Telegraf..." class="w-full pl-11 pr-28 py-3 rounded-xl bg-booth-navy border border-booth-elevated text-sm text-booth-white placeholder-booth-muted focus:outline-none focus:border-booth-cyan transition">
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded bg-booth-elevated text-[10px] font-mono text-booth-cyan border border-booth-cyan/30">HLS TOKENIZED</span>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1" id="category-pills">
+            <button onclick="setTutorialCategory('All')" data-cat="All" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-booth-cyan text-booth-navy transition">All</button>
+            <button onclick="setTutorialCategory('Fundamentals')" data-cat="Fundamentals" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-booth-elevated text-booth-muted hover:text-booth-white border border-slate-700/80 transition">Fundamentals</button>
+            <button onclick="setTutorialCategory('NDI & Broadcast')" data-cat="NDI & Broadcast" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-booth-elevated text-booth-muted hover:text-booth-white border border-slate-700/80 transition">NDI &amp; Broadcast</button>
+            <button onclick="setTutorialCategory('MIDI & Companion')" data-cat="MIDI & Companion" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-booth-elevated text-booth-muted hover:text-booth-white border border-slate-700/80 transition">MIDI &amp; Companion</button>
+            <button onclick="setTutorialCategory('MCP & Automation')" data-cat="MCP & Automation" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-booth-elevated text-booth-muted hover:text-booth-white border border-slate-700/80 transition">MCP &amp; Automation</button>
+            <button onclick="setTutorialCategory('AV Observability')" data-cat="AV Observability" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-booth-elevated text-booth-muted hover:text-booth-white border border-slate-700/80 transition">AV Observability</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Highlight Card: Logo #2 (The Multi-Layer Stage Monogram 300x300) -->
+      <div class="lg:col-span-4 bg-booth-navy border border-booth-elevated rounded-2xl p-6 flex flex-col items-center text-center space-y-4 shadow-inner">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" class="w-28 h-28 rounded-2xl shadow-lg">
+          <defs>
+            <linearGradient id="layerTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+            <linearGradient id="layerMid" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+            <linearGradient id="layerBot" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="300" rx="64" fill="#090d16"/>
+          <rect x="8" y="8" width="284" height="284" rx="58" fill="none" stroke="#1e293b" stroke-width="4"/>
+          <g transform="translate(150, 130)">
+            <path d="M 0,35 L 85,-10 L 0,-55 L -85,-10 Z" fill="url(#layerBot)" stroke="#475569" stroke-width="2"/>
+            <path d="M 0,10 L 85,-35 L 0,-80 L -85,-35 Z" fill="url(#layerMid)" opacity="0.9"/>
+            <path d="M 0,-15 L 85,-60 L 0,-105 L -85,-60 Z" fill="url(#layerTop)"/>
+            <polygon points="-12,-72 22,-60 -12,-48" fill="#090d16"/>
+          </g>
+          <text x="150" y="228" font-family="'Inter', sans-serif" font-size="24" font-weight="900" fill="#f8fafc" text-anchor="middle" letter-spacing="1.5">FREESHOW</text>
+          <rect x="95" y="242" width="110" height="22" rx="11" fill="#1e293b"/>
+          <text x="150" y="257" font-family="'Inter', sans-serif" font-size="11" font-weight="800" fill="#38bdf8" text-anchor="middle" letter-spacing="3">ACADEMY</text>
+        </svg>
+        <div>
+          <div class="text-xs font-mono text-booth-cyan uppercase tracking-widest">Certified Training &amp; Production Hub</div>
+          <p class="text-xs text-booth-muted mt-1">Enterprise-Grade Training &amp; Telemetry for FreeShow.app</p>
+        </div>
+        <div class="w-full grid grid-cols-3 gap-2 pt-2 border-t border-booth-elevated text-center font-mono">
+          <div>
+            <div class="text-sm font-bold text-booth-white">5 Tiers</div>
+            <div class="text-[10px] text-booth-muted">OpenBadges</div>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-booth-cyan">MCP AI</div>
+            <div class="text-[10px] text-booth-muted">Port :5506</div>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-telemetry-ok">MELT</div>
+            <div class="text-[10px] text-booth-muted">Telegraf</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div>
+      <h2 class="text-xl font-extrabold text-booth-white flex items-center space-x-2">
+        <i class="ph-fill ph-video text-booth-cyan"></i>
+        <span id="tutorial-count-heading">Masterclass &amp; Runbook Library</span>
+      </h2>
+      <p class="text-xs text-booth-muted">Free Volunteer tutorials open directly in the HLS Tokenized Player; Pro Masterclasses test the membership paywall.</p>
+    </div>
+    <div class="flex items-center space-x-2 text-xs font-mono text-booth-muted">
+      <span>VIDEO ENGINE:</span>
+      <span class="px-2.5 py-1 rounded bg-booth-elevated text-booth-cyan border border-booth-cyan/30">Bunny.net Stream Signed HLS</span>
+    </div>
+  </div>
+
+  <div id="tutorials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+</section>

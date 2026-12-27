@@ -1,13 +1,16 @@
 {
   "name": "freeshow-academy",
-  "version": "0.1.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "astro dev",
     "build": "astro build",
+    "preview": "astro preview",
     "start": "node server.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
     "astro": "^5.0.0",
     "express": "^4.21.0"
   }

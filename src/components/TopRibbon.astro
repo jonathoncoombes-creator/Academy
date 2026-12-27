@@ -1,0 +1,28 @@
+---
+---
+<!-- TOP TELEMETRY & ROLE SIMULATION RIBBON -->
+<div class="bg-[#060911] border-b border-slate-800/80 px-4 py-1.5 text-[11px] font-mono text-booth-muted">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center space-x-4">
+      <span class="inline-flex items-center space-x-1.5 text-telemetry-ok font-bold">
+        <span class="w-2 h-2 rounded-full bg-telemetry-ok animate-ping"></span>
+        <span>AV // OPS INFRASTRUCTURE: NOMINAL</span>
+      </span>
+      <span class="hidden md:inline text-slate-700">|</span>
+      <span class="hidden md:inline">BUNNY.NET HLS DRM: <strong class="text-booth-cyan">EDGE-SYD-01</strong></span>
+      <span class="hidden lg:inline text-slate-700">|</span>
+      <span class="hidden lg:inline">HOSTINGER KVM 2 + COOLIFY: <strong class="text-telemetry-ok">99.99% UPTIME</strong></span>
+    </div>
+
+    <div class="flex items-center space-x-3 ml-auto">
+      <span class="text-[10px] uppercase tracking-wider text-booth-muted">Active Tier Simulator:</span>
+      <div class="flex items-center bg-booth-slate px-2.5 py-0.5 rounded-lg border border-booth-elevated">
+        <select id="role-switcher" onchange="handleRoleSwitch(this.value)" class="bg-transparent text-booth-cyan font-bold focus:outline-none cursor-pointer text-[11px]">
+          <option value="free" class="bg-booth-slate text-booth-white">Free / Volunteer ($0)</option>
+          <option value="pro" class="bg-booth-slate text-booth-white">Pro Masterclass Pass ($14/mo)</option>
+          <option value="org" class="bg-booth-slate text-booth-white">Organization License ($39/mo)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>

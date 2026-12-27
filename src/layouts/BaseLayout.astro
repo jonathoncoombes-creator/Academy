@@ -1,0 +1,60 @@
+---
+import "../styles/global.css";
+interface Props {
+  title?: string;
+  scriptSrc?: string;
+}
+const {
+  title = "FreeShow Academy (FSA) — Live Production, AV Training & Observability Hub",
+  scriptSrc = "/scripts/app.js"
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <script is:inline src="https://cdn.tailwindcss.com"></script>
+  <script is:inline src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script is:inline>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["'Inter'", 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+            mono: ["'JetBrains Mono'", 'Fira Code', 'monospace'],
+            serif: ["'Cinzel'", 'Georgia', 'serif']
+          },
+          colors: {
+            booth: {
+              navy: '#090d16',
+              slate: '#0f172a',
+              elevated: '#1e293b',
+              cyan: '#38bdf8',
+              indigo: '#6366f1',
+              white: '#f8fafc',
+              muted: '#94a3b8'
+            },
+            telemetry: {
+              ok: '#10b981',
+              warn: '#f59e0b',
+              crit: '#ef4444'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-booth-cyan selection:text-booth-navy overflow-x-hidden">
+  <slot />
+  <script is:inline src={scriptSrc}></script>
+</body>
+</html>

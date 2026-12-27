@@ -1,0 +1,183 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="FreeShow Academy — Admin Console" scriptSrc="/scripts/admin.js">
+  <header class="sticky top-0 z-40 w-full border-b border-booth-elevated booth-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <a href="/" class="text-sm font-black text-booth-white">FREESHOW <span class="text-booth-cyan font-light">ACADEMY</span></a>
+        <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 font-mono text-[10px] font-bold text-amber-300">ADMIN CONSOLE</span>
+      </div>
+      <div class="flex items-center space-x-3 text-xs">
+        <span id="admin-email-badge" class="font-mono text-booth-muted">Not signed in</span>
+        <a href="/" class="px-3 py-1.5 rounded-lg bg-booth-elevated hover:bg-slate-700 text-booth-white font-semibold">← Back to Portal</a>
+        <button id="admin-logout-btn" onclick="adminSignOut()" class="hidden px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/40 text-red-300 font-bold">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <section id="admin-login-gate" class="max-w-md mx-auto bg-booth-slate border border-booth-elevated rounded-3xl p-8 space-y-5 shadow-2xl mt-10">
+      <div>
+        <span class="font-mono text-[11px] text-booth-cyan font-bold">SUPABASE ADMIN AUTH</span>
+        <h1 class="text-2xl font-black text-booth-white mt-1">Admin Backend Sign In</h1>
+        <p class="text-xs text-booth-muted mt-1">Sign in with an account that has <code>role = 'admin'</code> in <code>public.profiles</code>.</p>
+      </div>
+      <form onsubmit="adminSignIn(event)" class="space-y-3">
+        <input id="admin-email" type="email" required placeholder="Admin email" class="w-full px-3.5 py-2.5 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-white" />
+        <input id="admin-password" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-white" />
+        <button type="submit" class="w-full py-2.5 rounded-xl brand-gradient text-booth-navy font-black text-xs uppercase">Sign In to Admin</button>
+      </form>
+      <p id="admin-auth-error" class="font-mono text-xs text-telemetry-crit"></p>
+    </section>
+
+    <section id="admin-workspace" class="hidden space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
+        <div class="bg-booth-slate border border-booth-elevated rounded-2xl p-5">
+          <div class="text-[11px] text-booth-muted">TOTAL ACCOUNTS</div>
+          <div id="kpi-accounts" class="text-3xl font-black text-booth-cyan mt-1">0</div>
+        </div>
+        <div class="bg-booth-slate border border-booth-elevated rounded-2xl p-5">
+          <div class="text-[11px] text-booth-muted">TUTORIALS</div>
+          <div id="kpi-tutorials" class="text-3xl font-black text-booth-white mt-1">0</div>
+        </div>
+        <div class="bg-booth-slate border border-booth-elevated rounded-2xl p-5">
+          <div class="text-[11px] text-booth-muted">RESOURCES / ASSETS</div>
+          <div id="kpi-resources" class="text-3xl font-black text-booth-indigo mt-1">0</div>
+        </div>
+        <div class="bg-booth-slate border border-booth-elevated rounded-2xl p-5">
+          <div class="text-[11px] text-booth-muted">CATEGORIES</div>
+          <div id="kpi-categories" class="text-3xl font-black text-telemetry-ok mt-1">0</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 bg-booth-slate p-2 rounded-2xl border border-booth-elevated">
+        <button onclick="switchAdminTab('tutorials')" id="atab-tutorials" class="atab-btn px-4 py-2 rounded-xl text-xs font-bold bg-booth-cyan text-booth-navy">Tutorials &amp; Bunny.net</button>
+        <button onclick="switchAdminTab('categories')" id="atab-categories" class="atab-btn px-4 py-2 rounded-xl text-xs font-bold text-booth-muted hover:text-booth-white">Categories &amp; Tiers</button>
+        <button onclick="switchAdminTab('resources')" id="atab-resources" class="atab-btn px-4 py-2 rounded-xl text-xs font-bold text-booth-muted hover:text-booth-white">Resources &amp; Store</button>
+        <button onclick="switchAdminTab('accounts')" id="atab-accounts" class="atab-btn px-4 py-2 rounded-xl text-xs font-bold text-booth-muted hover:text-booth-white">Accounts &amp; Roles</button>
+        <button onclick="switchAdminTab('sessions')" id="atab-sessions" class="atab-btn px-4 py-2 rounded-xl text-xs font-bold text-booth-muted hover:text-booth-white">Session &amp; Playback Logs</button>
+      </div>
+
+      <div id="apanel-tutorials" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <form id="tutorial-form" onsubmit="saveTutorial(event)" class="lg:col-span-5 bg-booth-slate border border-booth-elevated rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-booth-white">Add / Edit Tutorial</h2>
+            <button type="button" onclick="resetTutorialForm()" class="text-[11px] font-mono text-booth-cyan hover:underline">Clear</button>
+          </div>
+          <input type="hidden" id="tut-id" />
+          <input id="tut-title" required placeholder="Tutorial Title" class="w-full px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-white" />
+          <input id="tut-slug" required placeholder="url-slug (e.g. fs204-ndi-alpha)" class="w-full px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated font-mono text-xs text-booth-white" />
+          <textarea id="tut-desc" rows="2" placeholder="Short description" class="w-full px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-white"></textarea>
+
+          <div class="grid grid-cols-2 gap-2">
+            <select id="tut-category" class="px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-white"></select>
+            <input id="tut-cert" value="FS-CO" placeholder="Cert Code (FS-CO)" class="px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated font-mono text-xs text-booth-white" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <select id="tut-tier" class="px-2.5 py-2 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-cyan font-bold">
+              <option value="open">Open (Public)</option>
+              <option value="free">Free (Login)</option>
+              <option value="pro">Pro Pass</option>
+              <option value="org">Org License</option>
+            </select>
+            <select id="tut-level" class="px-2.5 py-2 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-white">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+              <option value="architect">Architect</option>
+            </select>
+            <input id="tut-duration" value="05:00" placeholder="MM:SS" class="px-2.5 py-2 rounded-xl bg-booth-navy border border-booth-elevated font-mono text-xs text-booth-white" />
+          </div>
+
+          <div class="p-3 rounded-xl bg-booth-navy border border-booth-elevated space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] text-booth-cyan font-bold">BUNNY.NET STREAM VIDEO</span>
+              <button type="button" onclick="loadBunnyVideos()" class="text-[10px] font-mono text-telemetry-ok hover:underline">Browse Bunny Library</button>
+            </div>
+            <input id="tut-bunny-id" placeholder="Bunny Video GUID (e.g. a1b2c3d4-...)" class="w-full px-3 py-2 rounded-lg bg-booth-slate border border-booth-elevated font-mono text-xs text-booth-white" />
+            <div id="bunny-picker-list" class="hidden max-h-32 overflow-y-auto space-y-1 text-[11px]"></div>
+          </div>
+
+          <textarea id="tut-chapters" rows="3" placeholder="Chapters (one per line, e.g. 00:00 Intro)" class="w-full px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated font-mono text-xs text-booth-white"></textarea>
+
+          <label class="flex items-center space-x-2 text-xs text-booth-muted">
+            <input type="checkbox" id="tut-published" checked class="accent-booth-cyan" />
+            <span>Published to Portal</span>
+          </label>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl brand-gradient text-booth-navy font-black text-xs uppercase">Save Tutorial</button>
+        </form>
+
+        <div class="lg:col-span-7 bg-booth-slate border border-booth-elevated rounded-2xl p-6 space-y-3">
+          <h2 class="text-base font-extrabold text-booth-white">Existing Tutorials</h2>
+          <div id="admin-tutorials-list" class="space-y-2.5 max-h-[640px] overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <div id="apanel-categories" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <form onsubmit="saveCategory(event)" class="lg:col-span-4 bg-booth-slate border border-booth-elevated rounded-2xl p-6 space-y-3">
+          <h2 class="text-base font-extrabold text-booth-white">Add Category</h2>
+          <input id="cat-name" required placeholder="Name (e.g. Lighting & QLC+)" class="w-full px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-white" />
+          <input id="cat-slug" required placeholder="slug (e.g. lighting-qlc)" class="w-full px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated font-mono text-xs text-booth-white" />
+          <input id="cat-order" type="number" value="10" placeholder="Sort order" class="w-full px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated font-mono text-xs text-booth-white" />
+          <button type="submit" class="w-full py-2.5 rounded-xl brand-gradient text-booth-navy font-black text-xs uppercase">Create Category</button>
+        </form>
+        <div class="lg:col-span-8 bg-booth-slate border border-booth-elevated rounded-2xl p-6 space-y-3">
+          <h2 class="text-base font-extrabold text-booth-white">Categories</h2>
+          <div id="admin-categories-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div id="apanel-resources" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <form onsubmit="saveResource(event)" class="lg:col-span-4 bg-booth-slate border border-booth-elevated rounded-2xl p-6 space-y-3">
+          <h2 class="text-base font-extrabold text-booth-white">Add Resource / Store Asset</h2>
+          <input id="res-title" required placeholder="Asset Title" class="w-full px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-white" />
+          <input id="res-category" value="FreeShow Lower-Thirds & Slide Template Packs" class="w-full px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="res-tag" value="Template Pack" placeholder="Tag" class="px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated font-mono text-xs text-booth-white" />
+            <input id="res-price" type="number" value="24" placeholder="Price USD" class="px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated font-mono text-xs text-booth-white" />
+          </div>
+          <select id="res-tier" class="w-full px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-cyan font-bold">
+            <option value="open">Open (Free Download)</option>
+            <option value="pro" selected>Pro Pass Included</option>
+            <option value="org">Org License Included</option>
+          </select>
+          <input id="res-url" placeholder="File URL (Supabase Storage / Bunny Storage)" class="w-full px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated font-mono text-xs text-booth-white" />
+          <textarea id="res-desc" rows="2" placeholder="Description" class="w-full px-3 py-2 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-white"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl brand-gradient text-booth-navy font-black text-xs uppercase">Add Resource</button>
+        </form>
+        <div class="lg:col-span-8 bg-booth-slate border border-booth-elevated rounded-2xl p-6 space-y-3">
+          <h2 class="text-base font-extrabold text-booth-white">Resources &amp; Store Assets</h2>
+          <div id="admin-resources-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div id="apanel-accounts" class="hidden bg-booth-slate border border-booth-elevated rounded-2xl p-6 space-y-4">
+        <h2 class="text-base font-extrabold text-booth-white">Registered Accounts &amp; Access Tiers</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="font-mono text-[11px] text-booth-muted uppercase bg-booth-navy">
+              <tr>
+                <th class="p-3">Email</th>
+                <th class="p-3">Tier</th>
+                <th class="p-3">Role</th>
+                <th class="p-3">Org ID</th>
+                <th class="p-3">Last Seen</th>
+              </tr>
+            </thead>
+            <tbody id="admin-accounts-body" class="divide-y divide-booth-elevated"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="apanel-sessions" class="hidden bg-booth-slate border border-booth-elevated rounded-2xl p-6 space-y-4">
+        <h2 class="text-base font-extrabold text-booth-white">Recent Session &amp; Bunny.net Stream Audit Logs</h2>
+        <div id="admin-sessions-list" class="font-mono text-xs space-y-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+</BaseLayout>

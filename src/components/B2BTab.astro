@@ -1,0 +1,96 @@
+---
+---
+<!-- TAB 5: B2B SERVICES & HIGH-TOUCH CONSULTING -->
+<section id="view-b2b" class="hidden space-y-8">
+  <div class="rounded-3xl bg-booth-slate border border-booth-elevated p-8 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
+    <div class="space-y-3 max-w-2xl">
+      <span class="px-3 py-1 rounded-md bg-booth-cyan/10 border border-booth-cyan/30 text-booth-cyan font-mono text-xs font-bold uppercase">
+        ENTERPRISE &amp; MULTI-SITE PRODUCTION SERVICES
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-booth-white">High-Touch B2B Engineering &amp; Migrations</h1>
+      <p class="text-booth-muted text-sm leading-relaxed">
+        Deterministic, done-for-you implementation packages for churches, schools, and live broadcast venues transitioning to FreeShow.app or diagnosing complex AV network bottlenecks.
+      </p>
+    </div>
+    <div class="bg-booth-navy border border-booth-elevated rounded-2xl p-5 font-mono text-xs space-y-1 text-right">
+      <div class="text-booth-muted">AVERAGE TURNAROUND</div>
+      <div class="text-2xl font-black text-telemetry-ok">48 Hours</div>
+      <div class="text-[11px] text-booth-cyan">Includes Sunday Morning Standby SLA</div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div class="lg:col-span-7 space-y-4">
+      <div class="bg-booth-slate border border-booth-elevated rounded-2xl p-6 space-y-3 hover:border-booth-cyan/50 transition">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded bg-booth-elevated font-mono text-xs text-booth-cyan font-bold">SERVICE 01 // CONSULTATION</span>
+          <span class="font-mono text-lg font-black text-booth-white">$149 / session</span>
+        </div>
+        <h3 class="text-lg font-extrabold text-booth-white">1-on-1 Remote AV &amp; NDI Consultations</h3>
+        <p class="text-xs text-booth-muted leading-relaxed">
+          Live 90-minute remote engineering session via RustDesk/Zoom. We configure your Ubiquiti/Cisco IGMP snooping VLANs, NDI alpha-channel key routing into OBS/ATEM switchers, and Bitfocus Companion Stream Deck surfaces.
+        </p>
+      </div>
+
+      <div class="bg-booth-slate border border-booth-elevated rounded-2xl p-6 space-y-3 hover:border-booth-cyan/50 transition">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded bg-booth-elevated font-mono text-xs text-booth-indigo font-bold">SERVICE 02 // DATABASE MIGRATION</span>
+          <span class="font-mono text-lg font-black text-booth-white">From $299</span>
+        </div>
+        <h3 class="text-lg font-extrabold text-booth-white">Done-for-You ProPresenter/EasyWorship to FreeShow Database Migrations</h3>
+        <p class="text-xs text-booth-muted leading-relaxed">
+          Complete extraction and conversion of your legacy song libraries (up to 5,000+ songs), preserving CCLI metadata, arrangement tags, custom stage display layouts, and lower-third templates so your team is ready by Sunday.
+        </p>
+      </div>
+
+      <div class="bg-booth-slate border border-booth-elevated rounded-2xl p-6 space-y-3 hover:border-booth-cyan/50 transition">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded bg-booth-elevated font-mono text-xs text-telemetry-warn font-bold">SERVICE 03 // FLIGHT RECORDER AUDIT</span>
+          <span class="font-mono text-lg font-black text-booth-white">$249 / audit</span>
+        </div>
+        <h3 class="text-lg font-extrabold text-booth-white">Deep Diagnostics &amp; Continuous Profiling (Flight Recorder Mode)</h3>
+        <p class="text-xs text-booth-muted leading-relaxed">
+          Experiencing random frame drops or memory spikes during a 3-hour conference? We attach our OpenTelemetry &amp; Pyroscope V8 inspector agent during rehearsal, analyze the CPU/GPU flame graphs, and eliminate the bottleneck.
+        </p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 bg-booth-slate border border-booth-elevated rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-xl">
+      <div class="space-y-4">
+        <span class="text-xs font-mono text-booth-cyan font-bold uppercase">INTERACTIVE PROJECT ESTIMATOR</span>
+        <h3 class="text-xl font-black text-booth-white">Configure Your B2B Engagement</h3>
+
+        <div class="space-y-3 pt-2">
+          <label class="block text-xs font-mono text-booth-muted">Select Primary B2B Service</label>
+          <select id="b2b-service-select" onchange="calculateB2BQuote()" class="w-full px-3.5 py-2.5 rounded-xl bg-booth-navy border border-booth-elevated text-xs font-bold text-booth-white focus:border-booth-cyan focus:outline-none">
+            <option value="149">1-on-1 Remote AV &amp; NDI Consultation ($149)</option>
+            <option value="299" selected>Done-for-You ProPresenter/EasyWorship Migration ($299)</option>
+            <option value="249">Deep Diagnostics &amp; Continuous Profiling ($249)</option>
+          </select>
+
+          <label class="block text-xs font-mono text-booth-muted pt-2">Legacy Library / Campus Complexity</label>
+          <select id="b2b-scale-select" onchange="calculateB2BQuote()" class="w-full px-3.5 py-2.5 rounded-xl bg-booth-navy border border-booth-elevated text-xs font-bold text-booth-white focus:border-booth-cyan focus:outline-none">
+            <option value="0">Single Sanctuary / Standard Library (&lt; 1,500 Songs) (+$0)</option>
+            <option value="150">Multi-Output Broadcast Rig (NDI + OBS + Companion) (+$150)</option>
+            <option value="350">Multi-Site Campus Deployment (3+ Rooms + Cloud Sync) (+$350)</option>
+          </select>
+
+          <label class="flex items-center space-x-3 pt-3 cursor-pointer">
+            <input type="checkbox" id="b2b-sla-check" onchange="calculateB2BQuote()" class="w-4 h-4 accent-booth-cyan rounded">
+            <span class="text-xs text-booth-white font-semibold">Add Live Sunday Morning Standby Engineer SLA (+$99)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="bg-booth-navy border border-booth-elevated rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono text-booth-muted">ESTIMATED TURN-KEY TOTAL (USD)</span>
+          <span id="b2b-total-price" class="text-3xl font-black text-booth-cyan font-mono">$299</span>
+        </div>
+        <button onclick="showToast('B2B Engineering Proposal & Lemon Squeezy Invoice link generated!')" class="w-full py-3 rounded-xl brand-gradient text-booth-navy font-black text-xs uppercase tracking-wider shadow-lg hover:brightness-110 transition">
+          Request Deterministic Statement of Work
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

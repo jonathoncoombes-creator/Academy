@@ -1,0 +1,73 @@
+---
+---
+<header class="sticky top-0 z-40 w-full border-b border-booth-elevated booth-glass">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <div class="flex items-center cursor-pointer flex-shrink-0" onclick="switchTab('tutorials')">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 140" class="h-12 sm:h-14 w-auto">
+        <defs>
+          <linearGradient id="fsaGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#6366f1"/>
+          </linearGradient>
+          <filter id="glow1" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#38bdf8" flood-opacity="0.25"/>
+          </filter>
+        </defs>
+        <rect width="550" height="140" rx="16" fill="#0f172a"/>
+        <g transform="translate(20, 22)" filter="url(#glow1)">
+          <polygon points="48,8 92,30 48,52 4,30" fill="url(#fsaGrad1)"/>
+          <path d="M 18,41 L 18,72 C 18,80 48,92 48,92 C 48,92 78,80 78,72 L 78,41 L 48,56 Z" fill="#1e293b" stroke="url(#fsaGrad1)" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="41,54 60,65 41,76" fill="#38bdf8"/>
+          <polyline points="82,35 88,48 88,64" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="88" cy="66" r="3.5" fill="#38bdf8"/>
+        </g>
+        <g transform="translate(130, 0)">
+          <text x="0" y="72" font-family="'Inter', sans-serif" font-size="42" font-weight="900" fill="#f8fafc" letter-spacing="-0.5">FreeShow</text>
+          <text x="208" y="72" font-family="'Inter', sans-serif" font-size="42" font-weight="300" fill="#38bdf8" letter-spacing="1">Academy</text>
+          <text x="3" y="100" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="5.5">LIVE PRODUCTION &amp; AV TRAINING</text>
+        </g>
+      </svg>
+    </div>
+
+    <nav class="hidden xl:flex items-center space-x-1 bg-booth-navy p-1.5 rounded-xl border border-booth-elevated">
+      <button onclick="switchTab('tutorials')" id="nav-tutorials" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-2 bg-booth-elevated text-booth-cyan shadow-sm">
+        <i class="ph-fill ph-play-circle text-base"></i><span>1. Tutorial Hub</span>
+      </button>
+      <button onclick="switchTab('store')" id="nav-store" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold text-booth-muted hover:text-booth-white transition flex items-center space-x-2">
+        <i class="ph ph-squares-four text-base text-booth-indigo"></i><span>2. Asset Store</span>
+      </button>
+      <button onclick="switchTab('certifications')" id="nav-certifications" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold text-booth-muted hover:text-booth-white transition flex items-center space-x-2">
+        <i class="ph ph-medal text-base text-amber-400"></i><span>3. Certifications</span>
+      </button>
+      <button onclick="switchTab('observability')" id="nav-observability" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold text-booth-muted hover:text-booth-white transition flex items-center space-x-2">
+        <i class="ph ph-pulse text-base text-telemetry-ok"></i><span>4. AV // OPS</span>
+      </button>
+      <button onclick="switchTab('b2b')" id="nav-b2b" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold text-booth-muted hover:text-booth-white transition flex items-center space-x-2">
+        <i class="ph ph-headset text-base text-booth-cyan"></i><span>5. B2B</span>
+      </button>
+    </nav>
+
+    <div class="flex items-center space-x-2.5">
+      <a id="admin-nav-link" href="/admin" class="hidden px-3 py-2 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold hover:bg-amber-500/25 transition">
+        Admin
+      </a>
+      <button id="auth-nav-btn" onclick="openAuthModal()" class="px-3 py-2 rounded-lg bg-booth-navy border border-booth-elevated hover:border-booth-cyan text-xs font-semibold text-booth-white flex items-center space-x-2 transition">
+        <span id="tier-dot" class="w-2 h-2 rounded-full bg-booth-muted"></span>
+        <span id="tier-label">Sign In</span>
+      </button>
+      <button onclick="openPricingModal()" class="px-3.5 py-2 rounded-xl brand-gradient text-booth-navy font-extrabold text-xs tracking-wide uppercase shadow-lg hover:brightness-110 transition flex items-center space-x-1.5">
+        <i class="ph-fill ph-crown text-sm"></i>
+        <span id="upgrade-btn-label">Pro Pass</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="xl:hidden flex overflow-x-auto border-t border-booth-elevated bg-booth-navy px-4 py-2 space-x-2">
+    <button onclick="switchTab('tutorials')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-booth-elevated text-booth-cyan whitespace-nowrap">1. Tutorials</button>
+    <button onclick="switchTab('store')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-booth-muted whitespace-nowrap">2. Store</button>
+    <button onclick="switchTab('certifications')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-booth-muted whitespace-nowrap">3. Badges</button>
+    <button onclick="switchTab('observability')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-telemetry-ok whitespace-nowrap">4. AV // OPS</button>
+    <button onclick="switchTab('b2b')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-booth-cyan whitespace-nowrap">5. B2B</button>
+    <a href="/admin" class="px-3 py-1.5 rounded-lg text-xs font-bold text-amber-300 whitespace-nowrap">Admin</a>
+  </div>
+</header>

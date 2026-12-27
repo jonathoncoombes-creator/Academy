@@ -1,0 +1,289 @@
+---
+---
+<!-- MODAL 1: TOKENIZED HLS VIDEO PLAYER + LOGO #5 CORNER WATERMARK -->
+<div id="video-modal" class="fixed inset-0 z-50 hidden bg-booth-navy/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+  <div class="bg-booth-slate border border-booth-elevated rounded-3xl w-full max-w-5xl overflow-hidden shadow-2xl">
+    <div class="px-6 py-4 bg-booth-navy border-b border-booth-elevated flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <span id="player-track-badge" class="px-2.5 py-0.5 rounded font-mono text-xs font-bold bg-booth-cyan/20 text-booth-cyan">FS-CO</span>
+        <h3 id="player-modal-title" class="text-base sm:text-lg font-extrabold text-booth-white truncate">Tutorial Title</h3>
+      </div>
+      <button onclick="closeVideoModal()" class="w-8 h-8 rounded-lg bg-booth-elevated hover:bg-slate-700 text-booth-muted hover:text-booth-white flex items-center justify-center">
+        <i class="ph ph-x text-lg"></i>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3">
+      <div class="lg:col-span-2 p-6 space-y-4 border-r border-booth-elevated">
+        <div class="relative aspect-video bg-black rounded-2xl overflow-hidden border border-booth-elevated">
+          <video id="hls-video-el" controls class="w-full h-full object-cover" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"></video>
+          <iframe id="bunny-embed-el" class="hidden w-full h-full border-0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe>
+          <div class="absolute top-3 right-3 pointer-events-none opacity-80 w-40 sm:w-48">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" class="w-full h-auto rounded-lg shadow">
+              <defs>
+                <linearGradient id="barGradModal" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#38bdf8"/>
+                </linearGradient>
+              </defs>
+              <rect width="520" height="120" rx="12" fill="#0f172a" fill-opacity="0.88"/>
+              <g transform="translate(30, 26)">
+                <rect x="0" y="0" width="10" height="68" rx="3" fill="#38bdf8"/>
+                <rect x="16" y="0" width="52" height="18" rx="4" fill="url(#barGradModal)"/>
+                <rect x="16" y="25" width="34" height="16" rx="4" fill="#f8fafc"/>
+                <polygon points="16,49 34,58.5 16,68" fill="#38bdf8"/>
+              </g>
+              <line x1="118" y1="28" x2="118" y2="92" stroke="#334155" stroke-width="2"/>
+              <g transform="translate(138, 0)">
+                <text x="0" y="65" font-family="'Inter', sans-serif" font-size="36" font-weight="900" fill="#ffffff" letter-spacing="0.5">FREESHOW</text>
+                <rect x="218" y="37" width="118" height="34" rx="6" fill="url(#barGradModal)"/>
+                <text x="277" y="60" font-family="'Inter', sans-serif" font-size="19" font-weight="800" fill="#0f172a" text-anchor="middle" letter-spacing="2">ACADEMY</text>
+                <text x="2" y="88" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#64748b" letter-spacing="3.5">CERTIFIED TRAINING &amp; PRODUCTION HUB</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-booth-navy p-3 rounded-xl border border-booth-elevated font-mono text-[11px]">
+          <span class="text-telemetry-ok">LIVE HLS TOKEN: <strong id="hls-token-string">hls_tok_99812a_bunny_syd</strong></span>
+          <span class="text-booth-muted">DRM WATERMARK: LOGO #5 ACTIVE</span>
+        </div>
+
+        <p id="player-modal-desc" class="text-sm text-booth-muted leading-relaxed"></p>
+      </div>
+
+      <div class="p-6 bg-booth-navy/60 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-booth-cyan font-bold">Interactive Chapter Markers</h4>
+          <div id="player-chapters" class="space-y-2 text-xs"></div>
+        </div>
+
+        <div class="space-y-3 pt-4 border-t border-booth-elevated">
+          <button onclick="showToast('Downloading companion PDF runbook & show file...')" class="w-full py-2.5 px-4 rounded-xl bg-booth-elevated hover:bg-slate-700 border border-slate-700 text-xs font-bold text-booth-white flex items-center justify-center space-x-2 transition">
+            <i class="ph ph-file-pdf text-booth-cyan text-base"></i>
+            <span>Download Show File &amp; PDF Cheat Sheet</span>
+          </button>
+          <button onclick="closeVideoModal(); switchTab('certifications');" class="w-full py-2.5 px-4 rounded-xl brand-gradient text-booth-navy font-extrabold text-xs flex items-center justify-center space-x-2">
+            <i class="ph-fill ph-medal text-base"></i>
+            <span>Take Track Certification Assessment</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: LEMON SQUEEZY (MERCHANT OF RECORD) INSTANT CHECKOUT MODAL -->
+<div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-booth-navy/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+  <div class="bg-booth-slate border border-booth-elevated rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl relative space-y-6">
+    <button onclick="closeCheckoutModal()" class="absolute right-5 top-5 w-8 h-8 rounded-lg bg-booth-elevated text-booth-muted hover:text-booth-white flex items-center justify-center">
+      <i class="ph ph-x"></i>
+    </button>
+
+    <div class="flex items-center space-x-2 text-xs font-mono text-telemetry-ok font-bold">
+      <i class="ph-fill ph-shield-check text-base"></i>
+      <span>LEMON SQUEEZY • MERCHANT OF RECORD CHECKOUT</span>
+    </div>
+
+    <div>
+      <span id="checkout-item-cat" class="text-[11px] font-mono text-booth-cyan uppercase">Category</span>
+      <h3 id="checkout-item-title" class="text-xl font-black text-booth-white mt-1">Product Title</h3>
+    </div>
+
+    <div class="bg-booth-navy border border-booth-elevated rounded-2xl p-4 space-y-2.5 font-mono text-xs">
+      <div class="flex justify-between text-booth-muted">
+        <span>Digital Asset Subtotal:</span>
+        <span id="checkout-subtotal" class="text-booth-white font-bold">$24.00 USD</span>
+      </div>
+      <div class="flex justify-between text-booth-muted">
+        <span>Global Tax (AU GST / EU VAT 10% Auto-Calculated):</span>
+        <span id="checkout-tax" class="text-telemetry-ok">$2.40 USD</span>
+      </div>
+      <div class="border-t border-booth-elevated pt-2 flex justify-between text-sm font-bold text-booth-white">
+        <span>Total Due (Remitted by MoR):</span>
+        <span id="checkout-total" class="text-booth-cyan">$26.40 USD</span>
+      </div>
+    </div>
+
+    <p class="text-[11px] text-booth-muted leading-relaxed">
+      Lemon Squeezy acts as the legal Merchant of Record, automatically handling global VAT/GST compliance and triggering an instant n8n webhook to unlock your download.
+    </p>
+
+    <div id="checkout-action-area">
+      <button onclick="completeSimulatedPurchase()" class="w-full py-3 rounded-xl brand-gradient text-booth-navy font-black text-xs uppercase tracking-wider shadow-lg hover:brightness-110 transition flex items-center justify-center space-x-2">
+        <i class="ph-bold ph-lock-key-open"></i>
+        <span>Complete Order &amp; Unlock Instant Download</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: INTERACTIVE CERTIFICATION QUIZ ASSESSMENT MODAL -->
+<div id="quiz-modal" class="fixed inset-0 z-50 hidden bg-booth-navy/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+  <div class="bg-booth-slate border border-booth-elevated rounded-3xl w-full max-w-xl p-6 sm:p-8 shadow-2xl relative space-y-6">
+    <button onclick="closeQuizModal()" class="absolute right-5 top-5 w-8 h-8 rounded-lg bg-booth-elevated text-booth-muted hover:text-booth-white flex items-center justify-center">
+      <i class="ph ph-x"></i>
+    </button>
+
+    <div>
+      <span id="quiz-tier-code" class="px-2.5 py-0.5 rounded bg-booth-navy border border-booth-cyan/40 font-mono text-xs text-booth-cyan font-bold">FS-CO EXAM</span>
+      <h3 id="quiz-tier-title" class="text-xl font-black text-booth-white mt-2">Certification Assessment</h3>
+      <p class="text-xs text-booth-muted mt-1">Pass this practical verification question to trigger the n8n &rarr; Open Badges 3.0 credential webhook.</p>
+    </div>
+
+    <div class="bg-booth-navy border border-booth-elevated rounded-2xl p-5 space-y-4">
+      <p id="quiz-question-text" class="text-sm font-bold text-booth-white"></p>
+      <div id="quiz-options-list" class="space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 4: AUTHORITY SHIELD DIPLOMA (LOGO #4 + CINZEL SERIF TYPOGRAPHY) -->
+<div id="certificate-modal" class="fixed inset-0 z-50 hidden bg-booth-navy/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+  <div class="bg-booth-slate border-2 border-amber-500/60 rounded-3xl w-full max-w-2xl p-6 sm:p-10 shadow-2xl relative text-center space-y-6">
+    <button onclick="closeCertificateModal()" class="absolute right-5 top-5 w-8 h-8 rounded-lg bg-booth-elevated text-booth-muted hover:text-booth-white flex items-center justify-center">
+      <i class="ph ph-x"></i>
+    </button>
+
+    <div class="w-40 h-44 mx-auto">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" class="w-full h-full">
+        <defs>
+          <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/>
+          </linearGradient>
+          <linearGradient id="shieldBg" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#090d16"/>
+          </linearGradient>
+        </defs>
+        <rect width="320" height="340" rx="20" fill="#090d16"/>
+        <g transform="translate(160, 130)">
+          <path d="M 0,-100 L 85,-70 L 85,10 C 85,65 0,105 0,105 C 0,105 -85,65 -85,10 L -85,-70 Z" fill="url(#shieldBg)" stroke="url(#goldRim)" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M 0,-88 L 73,-62 L 73,8 C 73,55 0,90 0,90 C 0,90 -73,55 -73,8 L -73,-62 Z" fill="none" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+          <path d="M -45,35 Q -20,25 0,40 Q 20,25 45,35 L 45,50 Q 20,40 0,55 Q -20,40 -45,50 Z" fill="url(#goldRim)"/>
+          <polygon points="0,32 -38,-35 38,-35" fill="#eab308" opacity="0.15"/>
+          <rect x="-38" y="-50" width="76" height="46" rx="4" fill="#0f172a" stroke="url(#goldRim)" stroke-width="3.5"/>
+          <polygon points="-8,-37 14,-27 -8,-17" fill="#facc15"/>
+          <polygon points="0,-75 4,-65 15,-65 6,-58 9,-48 0,-54 -9,-48 -6,-58 -15,-65 -4,-65" fill="#facc15"/>
+        </g>
+        <text x="160" y="275" font-family="'Cinzel', Georgia, serif" font-size="22" font-weight="700" fill="#f8fafc" text-anchor="middle" letter-spacing="3">FREESHOW</text>
+        <text x="160" y="300" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#eab308" text-anchor="middle" letter-spacing="6">ACADEMY</text>
+        <line x1="85" y1="312" x2="235" y2="312" stroke="url(#goldRim)" stroke-width="1.5" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <div class="space-y-2">
+      <div class="text-xs font-mono text-amber-400 uppercase tracking-widest">OPEN BADGES 3.0 CRYPTOGRAPHIC CREDENTIAL</div>
+      <h2 id="cert-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-booth-white tracking-wide">FreeShow Certified Operator (FS-CO)</h2>
+      <p class="text-xs text-booth-muted">Awarded by the FreeShow Academy Accreditation Seal to <strong class="text-booth-white">Verified Production Technologist</strong></p>
+    </div>
+
+    <div class="bg-booth-navy border border-booth-elevated rounded-xl p-4 font-mono text-[11px] text-left space-y-1 text-booth-muted">
+      <div>ISSUER SEAL: <span class="text-booth-white">FreeShow Academy Authority Shield (Open Badges 3.0)</span></div>
+      <div>VERIFICATION URN: <span id="cert-modal-hash" class="text-booth-cyan">urn:uuid:fsa-2026-fsco-884920</span></div>
+      <div>AUTOMATION PIPELINE: <span class="text-telemetry-ok">n8n Webhook &rarr; Supabase Role &rarr; Certifier API</span></div>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3">
+      <button onclick="showToast('Redirecting to LinkedIn Profile Certification Add...')" class="px-5 py-2.5 rounded-xl bg-[#0A66C2] hover:brightness-110 text-white font-bold text-xs flex items-center space-x-2">
+        <i class="ph-fill ph-linkedin-logo text-base"></i>
+        <span>Add to LinkedIn Profile</span>
+      </button>
+      <button onclick="showToast('Printable Cinzel Serif PDF Diploma downloaded!')" class="px-5 py-2.5 rounded-xl bg-booth-elevated hover:bg-slate-700 text-booth-white font-bold text-xs border border-slate-700">
+        Download Printable PDF Diploma
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 5: MEMBERSHIP TIERS & PRICING MODAL -->
+<div id="pricing-modal" class="fixed inset-0 z-50 hidden bg-booth-navy/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+  <div class="bg-booth-slate border border-booth-elevated rounded-3xl w-full max-w-4xl p-6 sm:p-10 shadow-2xl relative">
+    <button onclick="closePricingModal()" class="absolute right-6 top-6 w-8 h-8 rounded-lg bg-booth-elevated text-booth-muted hover:text-booth-white flex items-center justify-center">
+      <i class="ph ph-x"></i>
+    </button>
+
+    <div class="text-center max-w-xl mx-auto mb-8 space-y-2">
+      <span class="px-3 py-1 rounded-full bg-booth-cyan/10 border border-booth-cyan/30 text-booth-cyan font-mono text-xs font-bold">LEMON SQUEEZY MERCHANT OF RECORD</span>
+      <h2 class="text-2xl sm:text-4xl font-black text-booth-white">Choose Your Production Tier</h2>
+      <p class="text-xs text-booth-muted">Instant role provisioning via Supabase &amp; self-hosted n8n. Global VAT/GST compliance handled automatically.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-booth-navy border border-booth-elevated rounded-2xl p-6 flex flex-col justify-between">
+        <div class="space-y-4">
+          <h3 class="text-lg font-extrabold text-booth-white">Free / Volunteer Tier</h3>
+          <div class="text-3xl font-black text-booth-white">$0</div>
+          <p class="text-[11px] font-mono text-booth-muted">Volunteer Operators &amp; Beginners</p>
+          <ul class="space-y-2.5 text-xs text-booth-muted pt-2">
+            <li class="flex items-center space-x-2"><i class="ph ph-check text-booth-cyan"></i><span>Core setup guides</span></li>
+            <li class="flex items-center space-x-2"><i class="ph ph-check text-booth-cyan"></i><span>Public tutorial library</span></li>
+            <li class="flex items-center space-x-2"><i class="ph ph-check text-booth-cyan"></i><span>Lead magnet cheat sheets</span></li>
+          </ul>
+        </div>
+        <button onclick="handleRoleSwitch('free'); closePricingModal();" class="mt-6 w-full py-2.5 rounded-xl bg-booth-elevated text-booth-white font-bold text-xs hover:bg-slate-700">Select Free Tier</button>
+      </div>
+
+      <div class="bg-gradient-to-b from-booth-elevated to-booth-navy border-2 border-booth-cyan rounded-2xl p-6 flex flex-col justify-between relative cyan-glow">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-booth-cyan text-booth-navy font-mono text-[10px] font-black uppercase">Most Popular</span>
+        <div class="space-y-4">
+          <h3 class="text-lg font-extrabold text-booth-white">Pro Masterclass Pass</h3>
+          <div class="text-3xl font-black text-booth-cyan">$14/mo <span class="text-xs font-normal text-booth-muted">($99/yr)</span></div>
+          <p class="text-[11px] font-mono text-booth-muted">Technical Directors &amp; Live Producers</p>
+          <ul class="space-y-2.5 text-xs text-booth-white pt-2">
+            <li class="flex items-center space-x-2"><i class="ph-fill ph-check-circle text-booth-cyan"></i><span>Advanced NDI &amp; MIDI masterclasses</span></li>
+            <li class="flex items-center space-x-2"><i class="ph-fill ph-check-circle text-booth-cyan"></i><span>Full digital template library access</span></li>
+            <li class="flex items-center space-x-2"><i class="ph-fill ph-check-circle text-booth-cyan"></i><span>FreeShow MCP Server utility</span></li>
+          </ul>
+        </div>
+        <button onclick="handleRoleSwitch('pro'); closePricingModal();" class="mt-6 w-full py-3 rounded-xl brand-gradient text-booth-navy font-black text-xs uppercase tracking-wider shadow-lg">Activate Pro Pass ($14/mo)</button>
+      </div>
+
+      <div class="bg-booth-navy border border-booth-elevated rounded-2xl p-6 flex flex-col justify-between">
+        <div class="space-y-4">
+          <h3 class="text-lg font-extrabold text-booth-white">Organization / Team License</h3>
+          <div class="text-3xl font-black text-booth-white">$39/mo</div>
+          <p class="text-[11px] font-mono text-booth-muted">Multi-site Churches &amp; Production Houses</p>
+          <ul class="space-y-2.5 text-xs text-booth-muted pt-2">
+            <li class="flex items-center space-x-2"><i class="ph ph-check text-telemetry-ok"></i><span>Up to 10 operator seats</span></li>
+            <li class="flex items-center space-x-2"><i class="ph ph-check text-telemetry-ok"></i><span>Volunteer Certification &amp; Badge tracking</span></li>
+            <li class="flex items-center space-x-2"><i class="ph ph-check text-telemetry-ok"></i><span>Cloud AV Observability (Grafana/Telegraf push)</span></li>
+          </ul>
+        </div>
+        <button onclick="handleRoleSwitch('org'); closePricingModal();" class="mt-6 w-full py-2.5 rounded-xl bg-telemetry-ok text-booth-navy font-extrabold text-xs hover:brightness-110">Activate Org License ($39/mo)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 6: SUPABASE AUTHENTICATION MODAL -->
+<div id="auth-modal" class="fixed inset-0 z-50 hidden bg-booth-navy/95 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="bg-booth-slate border border-booth-elevated rounded-3xl w-full max-w-md p-6 sm:p-8 shadow-2xl relative space-y-5">
+    <button onclick="closeAuthModal()" class="absolute right-5 top-5 w-8 h-8 rounded-lg bg-booth-elevated text-booth-muted hover:text-booth-white flex items-center justify-center">
+      <i class="ph ph-x"></i>
+    </button>
+
+    <div>
+      <span class="px-2.5 py-0.5 rounded bg-booth-navy border border-booth-cyan/40 font-mono text-[11px] text-booth-cyan font-bold">SUPABASE AUTH</span>
+      <h3 class="text-xl font-black text-booth-white mt-2">Sign In to FreeShow Academy</h3>
+      <p class="text-xs text-booth-muted mt-1">Track sessions, unlock Pro/Org tutorials, and access Bunny.net signed streams.</p>
+    </div>
+
+    <div id="auth-signed-in-panel" class="hidden bg-booth-navy border border-booth-elevated rounded-2xl p-4 space-y-3 text-xs">
+      <div>Signed in as: <strong id="auth-user-email" class="text-booth-cyan"></strong></div>
+      <div>Role / Tier: <strong id="auth-user-role-tier" class="font-mono text-telemetry-ok"></strong></div>
+      <div class="flex gap-2 pt-2">
+        <a id="auth-admin-btn" href="/admin" class="hidden flex-1 py-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold text-center">Open Admin</a>
+        <button onclick="handleSignOut()" class="flex-1 py-2.5 rounded-xl bg-booth-elevated hover:bg-slate-700 text-booth-white font-bold">Sign Out</button>
+      </div>
+    </div>
+
+    <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3">
+      <input type="email" id="auth-email" required placeholder="Email address" class="w-full px-3.5 py-2.5 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-white focus:border-booth-cyan focus:outline-none" />
+      <input type="password" id="auth-password" required minlength="6" placeholder="Password (min 6 chars)" class="w-full px-3.5 py-2.5 rounded-xl bg-booth-navy border border-booth-elevated text-xs text-booth-white focus:border-booth-cyan focus:outline-none" />
+      <div class="flex gap-2 pt-1">
+        <button type="submit" onclick="window.__authMode='signin'" class="flex-1 py-2.5 rounded-xl brand-gradient text-booth-navy font-extrabold text-xs uppercase">Sign In</button>
+        <button type="submit" onclick="window.__authMode='signup'" class="flex-1 py-2.5 rounded-xl bg-booth-elevated hover:bg-slate-700 border border-slate-700 text-booth-white font-bold text-xs">Create Account</button>
+      </div>
+      <p id="auth-status-msg" class="font-mono text-[11px] text-booth-cyan min-h-[1rem]"></p>
+    </form>
+  </div>
+</div>

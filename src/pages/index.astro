@@ -1,17 +1,27 @@
 ---
-const title = "FreeShow Academy";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TopRibbon from "../components/TopRibbon.astro";
+import Header from "../components/Header.astro";
+import TutorialsTab from "../components/TutorialsTab.astro";
+import StoreTab from "../components/StoreTab.astro";
+import CertificationsTab from "../components/CertificationsTab.astro";
+import ObservabilityTab from "../components/ObservabilityTab.astro";
+import B2BTab from "../components/B2BTab.astro";
+import Modals from "../components/Modals.astro";
+import Footer from "../components/Footer.astro";
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <main>
-      <h1>FreeShow Academy</h1>
-      <p>Replace this page or wire in your generated portal assets before pushing to GitHub.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout>
+  <TopRibbon />
+  <Header />
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <TutorialsTab />
+    <StoreTab />
+    <CertificationsTab />
+    <ObservabilityTab />
+    <B2BTab />
+  </main>
+
+  <Modals />
+  <Footer />
+</BaseLayout>

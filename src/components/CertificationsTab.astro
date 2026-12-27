@@ -1,0 +1,88 @@
+---
+---
+<!-- TAB 3: 5-TIER CERTIFICATION & VOLUNTEER BADGES -->
+<section id="view-certifications" class="hidden space-y-10">
+  <div class="rounded-3xl bg-booth-slate border border-booth-elevated p-8 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
+    <div class="space-y-3 max-w-2xl">
+      <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs font-bold">
+        <i class="ph-fill ph-medal"></i>
+        <span>OPEN BADGES 3.0 STANDARD • AUTOMATED N8N + CERTIFIER WEBHOOKS</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black text-booth-white">5-Tier Operator Accreditation Pathway</h1>
+      <p class="text-booth-muted text-sm leading-relaxed">
+        Every badge below is rendered inline using its exact <code>brandkit.json</code> color palette. Take an interactive assessment quiz to earn your credential or inspect the official Authority Shield diploma.
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <button onclick="openCertificatePreview('FS-CO')" class="px-5 py-3 rounded-xl bg-booth-elevated hover:bg-slate-700 border border-amber-500/50 text-amber-300 font-bold text-xs flex items-center space-x-2 transition shadow-lg">
+        <i class="ph-fill ph-scroll text-lg"></i>
+        <span>View Official Authority Shield Diploma</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="certifications-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+  <div class="bg-booth-slate border border-booth-elevated rounded-3xl p-6 sm:p-8 shadow-xl">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-booth-elevated">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-booth-cyan">ORGANIZATION / TEAM LICENSE ($39/MO • UP TO 10 SEATS)</span>
+        <h3 class="text-xl font-extrabold text-booth-white mt-1">Sunday Morning Volunteer Readiness Roster</h3>
+        <p class="text-xs text-booth-muted">Verify operator certifications before scheduling volunteers onto weekend production rosters.</p>
+      </div>
+      <div class="flex items-center space-x-3">
+        <span class="px-3 py-1.5 rounded-lg bg-telemetry-ok/15 border border-telemetry-ok/40 text-telemetry-ok font-mono text-xs font-bold">4 / 10 Operator Seats Active</span>
+        <button onclick="showToast('Team invite link copied to clipboard!')" class="px-4 py-2 rounded-xl bg-booth-elevated hover:bg-slate-700 text-booth-white text-xs font-bold border border-slate-700 transition">+ Invite Volunteer</button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto mt-4">
+      <table class="w-full text-left text-xs">
+        <thead class="font-mono text-[11px] text-booth-muted uppercase bg-booth-navy">
+          <tr>
+            <th class="p-3.5 rounded-l-xl">Operator Name</th>
+            <th class="p-3.5">Booth Role</th>
+            <th class="p-3.5">FS-CO (Tier 1)</th>
+            <th class="p-3.5">FS-CD (Tier 2)</th>
+            <th class="p-3.5">FS-BE (Tier 3)</th>
+            <th class="p-3.5">FS-AC (Tier 4)</th>
+            <th class="p-3.5">FS-SA (Tier 5)</th>
+            <th class="p-3.5 rounded-r-xl">Diploma</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-booth-elevated">
+          <tr>
+            <td class="p-3.5 font-bold text-booth-white">Liam O'Connor</td>
+            <td class="p-3.5 text-booth-muted">Senior Technical Director</td>
+            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono text-[10px]">VERIFIED</span></td>
+            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 font-mono text-[10px]">VERIFIED</span></td>
+            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">VERIFIED</span></td>
+            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px]">VERIFIED</span></td>
+            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-300 font-mono text-[10px]">VERIFIED</span></td>
+            <td class="p-3.5"><button onclick="openCertificatePreview('FS-SA')" class="text-booth-cyan hover:underline font-mono text-[11px]">Inspect Seal</button></td>
+          </tr>
+          <tr>
+            <td class="p-3.5 font-bold text-booth-white">Chloe Nguyen</td>
+            <td class="p-3.5 text-booth-muted">Weekend Lyrics Volunteer</td>
+            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono text-[10px]">VERIFIED</span></td>
+            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 font-mono text-[10px]">VERIFIED</span></td>
+            <td class="p-3.5 text-slate-600 font-mono">—</td>
+            <td class="p-3.5 text-slate-600 font-mono">—</td>
+            <td class="p-3.5 text-slate-600 font-mono">—</td>
+            <td class="p-3.5"><button onclick="openCertificatePreview('FS-CD')" class="text-booth-cyan hover:underline font-mono text-[11px]">Inspect Seal</button></td>
+          </tr>
+          <tr>
+            <td class="p-3.5 font-bold text-booth-white">Marcus Vance</td>
+            <td class="p-3.5 text-booth-muted">Broadcast &amp; NDI Engineer</td>
+            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono text-[10px]">VERIFIED</span></td>
+            <td class="p-3.5 text-slate-600 font-mono">—</td>
+            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">VERIFIED</span></td>
+            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px]">VERIFIED</span></td>
+            <td class="p-3.5 text-slate-600 font-mono">—</td>
+            <td class="p-3.5"><button onclick="openCertificatePreview('FS-BE')" class="text-booth-cyan hover:underline font-mono text-[11px]">Inspect Seal</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
